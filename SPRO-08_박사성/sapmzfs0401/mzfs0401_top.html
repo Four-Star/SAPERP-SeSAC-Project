@@ -1,0 +1,261 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=KSC5601" />
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<title>MZFS0401_TOP</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: MZFS0401_TOP</h2>
+<h3> Description: Include MZFS_FI_TOP</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Include&nbsp;MZFS_FI_TOP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Module&nbsp;Pool&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAPMZFS_FI<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+PROGRAM sapmzfs_fi.<br />
+<br />
+DATA : ok_code  TYPE sy-ucomm,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_subrc&nbsp;TYPE&nbsp;sy-subrc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_dynnr&nbsp;TYPE&nbsp;sy-dynnr.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;SCREEN&nbsp;100&nbsp;condition&nbsp;------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0401 .<br />
+DATA : gs_condition TYPE zsfs0401 .<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;SCREEN&nbsp;100&nbsp;alv&nbsp;data&nbsp;-------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0402 .<br />
+DATA : gs_data TYPE zsfs0402,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_data&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;SCREEN&nbsp;200&nbsp;300&nbsp;header&nbsp;-----------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0403 .<br />
+DATA : gs_header TYPE zsfs0403 .<br />
+DATA : gs_header_table TYPE ztfs0401 .<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;SCREEN&nbsp;200&nbsp;300&nbsp;line&nbsp;-------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+" DB view ZDVFS0404<br />
+TABLES : zsfs0404 .<br />
+DATA : gs_line TYPE zsfs0404,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_line&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_line.<br />
+<br />
+TABLES : zsfs0407 .<br />
+DATA : gs_total TYPE zsfs0407 .<br />
+<br />
+" 테이블 형태의 전역변수<br />
+" 차변 대변을 FLAG로 나눈것을 합치기 위해서<br />
+DATA : gs_line_table TYPE ztfs0402,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_line_table&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_line_table.<br />
+<br />
+" DB view<br />
+DATA : gs_line_dbview TYPE zdvfs0404,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_line_dbview&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_line_dbview.<br />
+<br />
+<br />
+<br />
+" 총계정원장 테이블<br />
+DATA : gs_gl_ledger TYPE ztfs0403,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_gl_ledger&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_gl_ledger.<br />
+<br />
+" 고객별 보조원장 테이블<br />
+DATA : gs_ct_ledger TYPE ztfs0406,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_ct_ledger&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_ct_ledger.<br />
+<br />
+" 벤더별 보조원장 테이블<br />
+DATA : gs_vd_ledger TYPE ztfs0405,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_vd_ledger&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_vd_ledger.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;SCREEN&nbsp;201&nbsp;VENDOR&nbsp;-------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+" 뷰 ZDVFS0402<br />
+TABLES : zsfs0330 .<br />
+DATA : gs_vendr TYPE zsfs0330.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;SCREEN&nbsp;202&nbsp;CUSTOM&nbsp;-------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+" 뷰 ZDVFS0403<br />
+TABLES : zsfs0310 .<br />
+DATA : gs_custm TYPE zsfs0310 .<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;SCREEN&nbsp;400&nbsp;condition&nbsp;------------------------------------------------------------------<br />
+**&nbsp;SCREEN&nbsp;400&nbsp;alv&nbsp;data&nbsp;-------------------------------------------------------------------<br />
+<br />
+**&nbsp;ALV&nbsp;variables<br />
+   </div>
+   <div class="code">
+DATA : go_con_0100 TYPE REF TO cl_gui_custom_container,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;go_alv_0100&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_gui_alv_grid.<br />
+<br />
+DATA : gs_layo_0100 TYPE lvc_s_layo .<br />
+<br />
+DATA : gs_sort_0100 TYPE lvc_s_sort,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_sort_0100&nbsp;TYPE&nbsp;lvc_t_sort.<br />
+<br />
+DATA : gs_fcat_0100 TYPE lvc_s_fcat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_fcat_0100&nbsp;TYPE&nbsp;lvc_t_fcat.<br />
+<br />
+DATA : go_con_0200 TYPE REF TO cl_gui_custom_container,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;go_alv_0200&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_gui_alv_grid.<br />
+<br />
+DATA : gs_layo_0200 TYPE lvc_s_layo .<br />
+<br />
+DATA : gs_sort_0200 TYPE lvc_s_sort,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_sort_0200&nbsp;TYPE&nbsp;lvc_t_sort.<br />
+<br />
+DATA : gs_fcat_0200 TYPE lvc_s_fcat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_fcat_0200&nbsp;TYPE&nbsp;lvc_t_fcat.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;이외의&nbsp;전역변수<br />
+   </div>
+   <div class="code">
+DATA : gs_domain TYPE dd07v,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_domain&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_domain.<br />
+<br />
+" 계정과목표 + 텍스트 테이블 = ZDVFS0401 (데이터베이스 뷰)<br />
+DATA : gs_gacnt TYPE zdvfs0401,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_gacnt&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_gacnt.<br />
+<br />
+" 스크린 200 전역변수<br />
+DATA : gv_flag_0200 TYPE C .<br />
+<br />
+" 라인아이템 수정을 위한 전역 인덱스 변수<br />
+DATA : gv_index TYPE i .<br />
+<br />
+" 라인번호 차번<br />
+DATA : gv_seqno TYPE i .<br />
+<br />
+" 라인생성 버튼 플래그<br />
+DATA : GV_FLAG TYPE C .<br />
+<br />
+" 메모리 받는 변수<br />
+DATA : GV_GET_BELNR TYPE C LENGTH 10 ,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_para_flag&nbsp;type&nbsp;c&nbsp;.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;Range&nbsp;Table&nbsp;---------------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+" 전표번호<br />
+DATA : gr_belnr TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_belnr&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_belnr.<br />
+" 전기일<br />
+DATA : gr_budat TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_budat&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_budat.<br />
+" 전표일<br />
+DATA : gr_bldat TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bldat&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_bldat.<br />
+" 전표유형<br />
+DATA : gr_btype TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_btype&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_btype.<br />
+" 문서번호<br />
+DATA : gr_donum TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_donum&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_donum.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;Class&nbsp;---------------------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+CLASS lcl_handler DEFINITION.<br />
+&nbsp;&nbsp;PUBLIC&nbsp;SECTION&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on_double_click&nbsp;&nbsp;FOR&nbsp;EVENT&nbsp;double_click&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_row<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_column<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;es_row_no&nbsp;,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on_hotspot_click&nbsp;FOR&nbsp;EVENT&nbsp;hotspot_click&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_row_id<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_column_id<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;es_row_no&nbsp;,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on_toolbar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FOR&nbsp;EVENT&nbsp;toolbar&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_object<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_interactive&nbsp;,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on_user_command&nbsp;&nbsp;FOR&nbsp;EVENT&nbsp;user_command&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_ucomm&nbsp;.<br />
+ENDCLASS .<br />
+DATA : go_handler TYPE REF TO lcl_handler .<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2025. Sap Release 750</td>
+   </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=KSC5601" />
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<title>ZRFS0403</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRFS0403</h2>
+<h3> Description: [FS] 총계정원장 & 거래처별 원장 Report Program</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;&nbsp;YRFS0403<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;제목&nbsp;:&nbsp;총계정원장&nbsp;&&nbsp;보조원장&nbsp;Report&nbsp;Program<br />
+*&&nbsp;작성자&nbsp;:&nbsp;박사성<br />
+*&---------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+include <a href ="zrfs0403top.html">zrfs0403top</a>.  " global Data<br />
+<br />
+include <a href ="zrfs0403scr.html">zrfs0403scr</a>.  " SCREEN<br />
+include <a href ="zrfs0403c01.html">zrfs0403c01</a>.  " CLASS<br />
+include <a href ="zrfs0403o01.html">zrfs0403o01</a>.  " PBO-Modules<br />
+include <a href ="zrfs0403i01.html">zrfs0403i01</a>.  " PAI-Modules<br />
+include <a href ="zrfs0403f01.html">zrfs0403f01</a>.  " FORM-Routines<br />
+<br />
+INITIALIZATION .<br />
+&nbsp;&nbsp;PERFORM&nbsp;set_init&nbsp;.<br />
+<br />
+AT SELECTION-SCREEN OUTPUT .<br />
+&nbsp;&nbsp;"&nbsp;라디오&nbsp;버튼&nbsp;별&nbsp;수정사항<br />
+&nbsp;&nbsp;PERFORM&nbsp;modify_selection_screen&nbsp;.<br />
+<br />
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR s_gacnt-low .<br />
+&nbsp;&nbsp;PERFORM&nbsp;f4_gacnt_low&nbsp;.<br />
+<br />
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR s_gacnt-high .<br />
+&nbsp;&nbsp;PERFORM&nbsp;f4_gacnt_high&nbsp;.<br />
+<br />
+AT SELECTION-SCREEN ON s_gacnt .<br />
+&nbsp;&nbsp;PERFORM&nbsp;get_gacnt_text&nbsp;.<br />
+<br />
+AT SELECTION-SCREEN ON s_ym .<br />
+&nbsp;&nbsp;"&nbsp;입력된&nbsp;날짜&nbsp;형식이&nbsp;맞는지<br />
+&nbsp;&nbsp;PERFORM&nbsp;input_check_ym&nbsp;.<br />
+<br />
+AT SELECTION-SCREEN ON s_vendr .<br />
+&nbsp;&nbsp;"&nbsp;입력된&nbsp;거래처코드&nbsp;형식이&nbsp;맞는지<br />
+&nbsp;&nbsp;PERFORM&nbsp;input_check_vendor&nbsp;.<br />
+<br />
+AT SELECTION-SCREEN ON s_custm .<br />
+&nbsp;&nbsp;"&nbsp;입력된&nbsp;거래처코드&nbsp;형식이&nbsp;맞는지<br />
+&nbsp;&nbsp;PERFORM&nbsp;input_check_custom&nbsp;.<br />
+<br />
+AT SELECTION-SCREEN .<br />
+&nbsp;&nbsp;"&nbsp;기본&nbsp;데이터&nbsp;얻기<br />
+&nbsp;&nbsp;PERFORM&nbsp;get_data&nbsp;.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;gv_subrc&nbsp;IS&nbsp;NOT&nbsp;INITIAL&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;gv_subrc&nbsp;=&nbsp;6&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE&nbsp;i034(zfsmsg)&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;RETURN&nbsp;.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+START-OF-SELECTION .<br />
+&nbsp;&nbsp;"&nbsp;성공적이라면&nbsp;CALL&nbsp;SCREEN<br />
+&nbsp;&nbsp;CASE&nbsp;'X'&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;p_gl&nbsp;.&nbsp;&nbsp;"&nbsp;총계정원장<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;100&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;p_sl&nbsp;.&nbsp;&nbsp;"&nbsp;보조원장<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;200&nbsp;.<br />
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*GUI&nbsp;Texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;T100&nbsp;--&gt;&nbsp;[FS]&nbsp;총계정원장<br />
+*&nbsp;T200&nbsp;--&gt;&nbsp;[FS]&nbsp;거래처별계정원장<br />
+*&nbsp;T300&nbsp;--&gt;&nbsp;[FS]&nbsp;분개장<br />
+*&nbsp;T100&nbsp;--&gt;&nbsp;[FS]&nbsp;총계정원장<br />
+*&nbsp;T200&nbsp;--&gt;&nbsp;[FS]&nbsp;거래처별계정원장<br />
+*&nbsp;T300&nbsp;--&gt;&nbsp;[FS]&nbsp;분개장<br />
+<br />
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;G01&nbsp;총계정원장<br />
+*&nbsp;G02&nbsp;거래처별원장<br />
+*&nbsp;GO1&nbsp;계정&nbsp;범위<br />
+*&nbsp;P01&nbsp;월별<br />
+*&nbsp;P02&nbsp;일별<br />
+*&nbsp;T00&nbsp;TYPE<br />
+*&nbsp;T01&nbsp;Main&nbsp;Condition<br />
+*&nbsp;T02&nbsp;Sub&nbsp;Condition<br />
+*&nbsp;V01&nbsp;Vendor<br />
+*&nbsp;V02&nbsp;Custom<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;P_CU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;고객처<br />
+*&nbsp;P_DAY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일별<br />
+*&nbsp;P_GL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;총계정원장<br />
+*&nbsp;P_MON&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월별<br />
+*&nbsp;P_SL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;거래처별원장<br />
+*&nbsp;P_VN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;공급처<br />
+*&nbsp;S_CUSTM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;고객처&nbsp;범위<br />
+*&nbsp;S_GACNT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;계정&nbsp;범위<br />
+*&nbsp;S_VENDR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;공급처&nbsp;범위<br />
+*&nbsp;S_YM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월별&nbsp;범위<br />
+*&nbsp;S_YMD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일별&nbsp;범위<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZFSMSG<br />
+*030&nbsp;&nbsp;&nbsp;공급처&nbsp;번호를&nbsp;다시&nbsp;확인해주세요.<br />
+*032&nbsp;&nbsp;&nbsp;해당&nbsp;계정&nbsp;코드는&nbsp;존재하지&nbsp;않습니다.<br />
+*033&nbsp;&nbsp;&nbsp;날짜를&nbsp;다시&nbsp;확인해주세요.<br />
+*034&nbsp;&nbsp;&nbsp;조회할&nbsp;데이터가&nbsp;존재하지&nbsp;않습니다.<br />
+*035&nbsp;&nbsp;&nbsp;데이터가&nbsp;존재하지&nbsp;않습니다.<br />
+*036&nbsp;&nbsp;&nbsp;조회된&nbsp;정보가&nbsp;없습니다.<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZFSMSG_0201<br />
+*003&nbsp;&nbsp;&nbsp;데이터가&nbsp;존재하지&nbsp;않습니다.<br />
+*007&nbsp;&nbsp;&nbsp;하나의&nbsp;레코드만&nbsp;선택해주세요.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2025. Sap Release 750</td>
+   </tr>
+</table>
+</body>
+</html>

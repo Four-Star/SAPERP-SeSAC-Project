@@ -1,0 +1,282 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=KSC5601" />
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<title>MZFS0203_TOP</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: MZFS0203_TOP</h2>
+<h3> Description: Include MZFS0201_1_TOP</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Include&nbsp;MZFS0201_1_TOP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Module&nbsp;Pool&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAPMZFS0201_1<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+PROGRAM sapmzfs0201_1.<br />
+<br />
+DATA : ok_code      TYPE sy-ucomm,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_subrc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sy-subrc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_dynnr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sy-dynnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_sub_dynnr&nbsp;TYPE&nbsp;sy-dynnr.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;Condition&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0201 .<br />
+DATA : gs_condition TYPE zsfs0201,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_condition&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_condition.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;HEADER&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0202 .<br />
+DATA : BEGIN OF gs_header ,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;light&nbsp;,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color(4)&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;include&nbsp;structure&nbsp;<a&nbsp;href&nbsp;="zsfs0202/dictionary-zsfs0202.html">zsfs0202</a>.<br />
+DATA : END OF gs_header ,<br />
+gt_header LIKE TABLE OF gs_header.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;LINE&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0203 .<br />
+DATA : BEGIN OF gs_line ,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;light&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;include&nbsp;structure&nbsp;<a&nbsp;href&nbsp;="zsfs0203/dictionary-zsfs0203.html">zsfs0203</a>.<br />
+DATA : END OF gs_line ,<br />
+gt_line LIKE TABLE OF gs_line.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;MASTER&nbsp;:&nbsp;CUSTOM&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0204 .<br />
+DATA : gs_custom TYPE zsfs0204,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_custom&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_custom.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;MASTER&nbsp;:&nbsp;MAT&nbsp;&nbsp;&nbsp;&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0205 .<br />
+DATA : gs_mat TYPE zsfs0205,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_mat&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_mat.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;MASTER&nbsp;:&nbsp;EMP&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0206 .<br />
+DATA : gs_emp TYPE zsfs0206,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_emp&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_emp.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;MASTER&nbsp;:&nbsp;PLANT&nbsp;&&nbsp;LGORT&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+TABLES : zsfs0207 .<br />
+DATA : gs_plant TYPE zsfs0207,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_plant&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_plant.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;TAB&nbsp;STRIP&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+CONTROLS : cond_tab TYPE TABSTRIP.<br />
+CONTROLS : info_tab TYPE TABSTRIP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;Range&nbsp;Table&nbsp;---------------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+DATA : gr_text TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_text&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_text.<br />
+<br />
+DATA : gr_ordat TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_ordat&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_ordat.<br />
+<br />
+DATA : gr_deldt TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_deldt&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_deldt.<br />
+<br />
+DATA : gr_custm TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_custm&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_custm.<br />
+<br />
+DATA : gr_pernr TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_pernr&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_pernr.<br />
+<br />
+DATA : gr_stats TYPE rsdsselopt_t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_stats&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_stats.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;Domain&nbsp;Table&nbsp;---------------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+DATA : gs_domain TYPE dd07v,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_domain&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_domain.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;ALV&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+DATA : go_con TYPE REF TO cl_gui_custom_container,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;go_alv&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_gui_alv_grid.<br />
+<br />
+DATA : gs_layo TYPE lvc_s_layo .<br />
+<br />
+DATA : gs_sort TYPE lvc_s_sort,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_sort&nbsp;TYPE&nbsp;lvc_t_sort.<br />
+<br />
+DATA : gs_fcat TYPE lvc_s_fcat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_fcat&nbsp;TYPE&nbsp;lvc_t_fcat.<br />
+<br />
+DATA : gs_filt TYPE lvc_s_filt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_filt&nbsp;TYPE&nbsp;lvc_t_filt.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;OTHER&nbsp;VARIABLES&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+" 팝업 대답용<br />
+DATA : gv_answer TYPE c .<br />
+<br />
+DATA : gt_line_table TYPE TABLE OF ztfs0202 .<br />
+<br />
+DATA : gv_invo(10) .<br />
+<br />
+DATA : gv_seqno TYPE i.<br />
+DATA : gv_sonum TYPE c LENGTH 10 .<br />
+<br />
+DATA : gv_index TYPE sy-tabix .<br />
+DATA : gt_index TYPE TABLE OF sy-tabix .<br />
+<br />
+DATA : gt_return TYPE TABLE OF ddshretval,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_return&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gt_return.<br />
+<br />
+DATA : BEGIN OF gs_lgort ,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;index&nbsp;TYPE&nbsp;sy-tabix.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;include&nbsp;structure&nbsp;<a&nbsp;href&nbsp;="zhvfs0205/dictionary-zhvfs0205.html">zhvfs0205</a>.<br />
+DATA : END OF gs_lgort ,<br />
+gt_lgort LIKE TABLE OF gs_lgort.<br />
+<br />
+DATA : gs_matnr TYPE zdvfs0101,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_matnr&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_matnr.<br />
+<br />
+DATA : gt_map TYPE STANDARD TABLE OF dselc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_map&nbsp;TYPE&nbsp;dselc.<br />
+<br />
+DATA : gv_stock_flag TYPE c .<br />
+<br />
+DATA : gv_delete_flag TYPE c .<br />
+<br />
+data : gs_delete_header like gs_header ,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_delete_header&nbsp;like&nbsp;gt_header&nbsp;.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**&nbsp;CLASS&nbsp;---------------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+CLASS lcl_handler DEFINITION .<br />
+&nbsp;&nbsp;PUBLIC&nbsp;SECTION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:&nbsp;on_double_click&nbsp;FOR&nbsp;EVENT&nbsp;double_click&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_row<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_column<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;es_row_no&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:&nbsp;&nbsp;on_hotspot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FOR&nbsp;EVENT&nbsp;hotspot_click&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_row_id<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_column_id<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;es_row_no&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:&nbsp;&nbsp;on_data_changed&nbsp;FOR&nbsp;EVENT&nbsp;data_changed&nbsp;&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;er_data_changed<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_onf4<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_onf4_before<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_onf4_after<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_ucomm&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:&nbsp;&nbsp;on_data_changed_finished&nbsp;FOR&nbsp;EVENT&nbsp;data_changed_finished&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_modified<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et_good_cells&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:&nbsp;on_f4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FOR&nbsp;EVENT&nbsp;onf4&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_fieldname<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_fieldvalue<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;es_row_no<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;er_event_data<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et_bad_cells<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_display&nbsp;.<br />
+<br />
+ENDCLASS .<br />
+DATA : go_handler TYPE REF TO lcl_handler .<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2025. Sap Release 750</td>
+   </tr>
+</table>
+</body>
+</html>

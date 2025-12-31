@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=KSC5601" />
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<title>ZRFS0403SCR</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRFS0403SCR</h2>
+<h3> Description: Include YRFS0403SCR</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;&nbsp;Include&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;YRFS0403SCR<br />
+*&---------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+" 0. 총계정원장(계정별) , 보조원장(거래처별) 라디오 버튼<br />
+<br />
+" 1. 월별 , 일별 라디오버튼<br />
+" 2. 월별 -&gt; select option 연월 ~ 연월<br />
+" 3. 일별 -&gt; select option 연월일 ~ 연월일<br />
+<br />
+" 4. 계정별 범위<br />
+" 5. 벤더 , 커스텀 라디오 버튼<br />
+" 6. 거래처 범위<br />
+<br />
+" 첫번째 :<br />
+SELECTION-SCREEN BEGIN OF BLOCK b0 WITH FRAME TITLE TEXT-t00 .<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;LINE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;p_gl&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r_tp&nbsp;DEFAULT&nbsp;'X'&nbsp;USER-COMMAND&nbsp;rbc&nbsp;&nbsp;MODIF&nbsp;ID&nbsp;md1.&nbsp;"&nbsp;총계정원장<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;3(15)&nbsp;TEXT-g01&nbsp;FOR&nbsp;FIELD&nbsp;p_gl.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;p_sl&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r_tp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MODIF&nbsp;ID&nbsp;md1.&nbsp;"&nbsp;보조원장<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;21(15)&nbsp;TEXT-g02&nbsp;FOR&nbsp;FIELD&nbsp;p_sl.<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;LINE.<br />
+SELECTION-SCREEN END OF BLOCK b0 .<br />
+<br />
+SELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-t01 .<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;LINE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;p_day&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r_dt&nbsp;DEFAULT&nbsp;'X'&nbsp;USER-COMMAND&nbsp;rbc&nbsp;MODIF&nbsp;ID&nbsp;md2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;3(15)&nbsp;TEXT-p02&nbsp;FOR&nbsp;FIELD&nbsp;p_day.&nbsp;"&nbsp;일별<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;p_mon&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r_dt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MODIF&nbsp;ID&nbsp;md2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;21(15)&nbsp;TEXT-p01&nbsp;FOR&nbsp;FIELD&nbsp;p_mon.&nbsp;&nbsp;"&nbsp;월별<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;LINE.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;SELECTION-SCREEN&nbsp;SKIP&nbsp;.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;"&nbsp;2.&nbsp;일범위:&nbsp;YYYYMMDD&nbsp;~&nbsp;YYYYMMDD<br />
+&nbsp;&nbsp;SELECT-OPTIONS:&nbsp;s_ymd&nbsp;&nbsp;&nbsp;FOR&nbsp;gv_ymd&nbsp;&nbsp;&nbsp;&nbsp;MODIF&nbsp;ID&nbsp;day&nbsp;OBLIGATORY&nbsp;.<br />
+<br />
+&nbsp;&nbsp;"&nbsp;3.&nbsp;월범위:&nbsp;YYYYMM&nbsp;~&nbsp;YYYYMM<br />
+&nbsp;&nbsp;SELECT-OPTIONS:&nbsp;s_ym&nbsp;&nbsp;&nbsp;&nbsp;FOR&nbsp;gv_yyyymm&nbsp;MODIF&nbsp;ID&nbsp;mon&nbsp;OBLIGATORY&nbsp;.<br />
+<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;SKIP&nbsp;.<br />
+<br />
+&nbsp;&nbsp;"&nbsp;4.&nbsp;계정범위<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;SELECT-OPTIONS:&nbsp;s_gacnt&nbsp;FOR&nbsp;gv_gacnt&nbsp;MODIF&nbsp;ID&nbsp;gl0&nbsp;OBLIGATORY.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;LINE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;(28)&nbsp;TEXT-GO1&nbsp;FOR&nbsp;FIELD&nbsp;s_gacnt.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT-OPTIONS:&nbsp;s_gacnt&nbsp;FOR&nbsp;GV_GACNT&nbsp;MODIF&nbsp;ID&nbsp;gl0&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;41(10)&nbsp;GV_L_TXT.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;66(10)&nbsp;gv_H_TXT.<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;LINE.<br />
+SELECTION-SCREEN END OF BLOCK b1 .<br />
+<br />
+SELECTION-SCREEN BEGIN OF BLOCK b2 WITH FRAME TITLE TEXT-t02 .<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;LINE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;p_vn&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r_co&nbsp;DEFAULT&nbsp;'X'&nbsp;USER-COMMAND&nbsp;rbc&nbsp;MODIF&nbsp;ID&nbsp;md3.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;3(15)&nbsp;&nbsp;TEXT-v01&nbsp;FOR&nbsp;FIELD&nbsp;p_vn.&nbsp;&nbsp;&nbsp;"&nbsp;'벤더'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;p_cu&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r_co&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MODIF&nbsp;ID&nbsp;md3.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;21(15)&nbsp;TEXT-v02&nbsp;FOR&nbsp;FIELD&nbsp;p_cu.&nbsp;&nbsp;&nbsp;"&nbsp;'커스텀'<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;LINE.<br />
+<br />
+&nbsp;&nbsp;SELECT-OPTIONS:&nbsp;s_vendr&nbsp;FOR&nbsp;gv_vendr&nbsp;MODIF&nbsp;ID&nbsp;vnd.&nbsp;&nbsp;"&nbsp;벤더&nbsp;범위<br />
+&nbsp;&nbsp;SELECT-OPTIONS:&nbsp;s_custm&nbsp;FOR&nbsp;gv_custm&nbsp;MODIF&nbsp;ID&nbsp;cus.&nbsp;&nbsp;"&nbsp;커스텀&nbsp;범위<br />
+SELECTION-SCREEN END OF BLOCK b2 .<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2025. Sap Release 750</td>
+   </tr>
+</table>
+</body>
+</html>

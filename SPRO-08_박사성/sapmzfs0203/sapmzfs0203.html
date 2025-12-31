@@ -1,0 +1,166 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=KSC5601" />
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<title>SAPMZFS0203</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: SAPMZFS0203</h2>
+<h3> Description: [FS] SO 프로그램 V02</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Module&nbsp;Pool&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAPMZFS0201_1<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;프로그램&nbsp;:&nbsp;SO&nbsp;CRUD&nbsp;프로그램&nbsp;V02&nbsp;(&nbsp;피드백&nbsp;후&nbsp;수정&nbsp;버전)<br />
+*&&nbsp;작성자&nbsp;:&nbsp;박사성<br />
+*&---------------------------------------------------------------------*<br />
+<br />
+<br />
+   </div>
+   <div class="code">
+include <a href ="mzfs0203_top.html">MZFS0203_TOP</a>.  " global Data<br />
+<br />
+include <a href ="mzfs0203_c01.html">MZFS0203_C01</a>.  " CLASS<br />
+include <a href ="mzfs0203_o01.html">MZFS0203_O01</a>.  " PBO-Modules<br />
+include <a href ="mzfs0203_i01.html">MZFS0203_I01</a>.  " PAI-Modules<br />
+include <a href ="mzfs0203_f01.html">MZFS0203_F01</a>.  " FORM-Routines<br />
+<br />
+LOAD-OF-PROGRAM .<br />
+&nbsp;&nbsp;"&nbsp;값&nbsp;초기화<br />
+&nbsp;&nbsp;PERFORM&nbsp;set_init&nbsp;.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*GUI&nbsp;Texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;T100&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;조회<br />
+*&nbsp;T107&nbsp;--&gt;&nbsp;[FS]&nbsp;고객처&nbsp;상세&nbsp;정보<br />
+*&nbsp;T108&nbsp;--&gt;&nbsp;[FS]&nbsp;자재&nbsp;상세정보<br />
+*&nbsp;T109&nbsp;--&gt;&nbsp;[FS]&nbsp;사원&nbsp;상세&nbsp;정보<br />
+*&nbsp;T110&nbsp;--&gt;&nbsp;[FS]&nbsp;플랜트&창고&nbsp;상세&nbsp;정보<br />
+*&nbsp;T111&nbsp;--&gt;&nbsp;[FS]&nbsp;라인&nbsp;추가<br />
+*&nbsp;T200&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;상세&nbsp;조회<br />
+*&nbsp;T300&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;생성<br />
+*&nbsp;T400&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;수정<br />
+*&nbsp;T500&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;삭제<br />
+*&nbsp;T100&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;조회<br />
+*&nbsp;T107&nbsp;--&gt;&nbsp;[FS]&nbsp;고객처&nbsp;상세&nbsp;정보<br />
+*&nbsp;T108&nbsp;--&gt;&nbsp;[FS]&nbsp;자재&nbsp;상세정보<br />
+*&nbsp;T109&nbsp;--&gt;&nbsp;[FS]&nbsp;사원&nbsp;상세&nbsp;정보<br />
+*&nbsp;T110&nbsp;--&gt;&nbsp;[FS]&nbsp;플랜트&창고&nbsp;상세&nbsp;정보<br />
+*&nbsp;T111&nbsp;--&gt;&nbsp;[FS]&nbsp;라인&nbsp;추가<br />
+*&nbsp;T200&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;상세&nbsp;조회<br />
+*&nbsp;T300&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;생성<br />
+*&nbsp;T400&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;수정<br />
+*&nbsp;T500&nbsp;--&gt;&nbsp;[FS]&nbsp;SO&nbsp;삭제<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZFSMSG_0201<br />
+*001&nbsp;&nbsp;&nbsp;판매&nbsp;주문&nbsp;번호를&nbsp;입력해주세요<br />
+*002&nbsp;&nbsp;&nbsp;조건을&nbsp;하나라도&nbsp;입력해주세요.<br />
+*003&nbsp;&nbsp;&nbsp;데이터가&nbsp;존재하지&nbsp;않습니다.<br />
+*004&nbsp;&nbsp;&nbsp;해당&nbsp;레코드에는&nbsp;거래처가&nbsp;없습니다.<br />
+*005&nbsp;&nbsp;&nbsp;해당&nbsp;레코드에는&nbsp;담당자가&nbsp;없습니다.<br />
+*006&nbsp;&nbsp;&nbsp;도메인의&nbsp;FIXED&nbsp;VALUE를&nbsp;읽을&nbsp;수&nbsp;없습니다.<br />
+*007&nbsp;&nbsp;&nbsp;하나의&nbsp;레코드만&nbsp;선택해주세요.<br />
+*009&nbsp;&nbsp;&nbsp;DELETE&nbsp;ERROR!<br />
+*010&nbsp;&nbsp;&nbsp;READ&nbsp;INDEX&nbsp;ERROR!<br />
+*011&nbsp;&nbsp;&nbsp;Insert&nbsp;error&nbsp;.<br />
+*015&nbsp;&nbsp;&nbsp;출고일자는&nbsp;주문일자보다&nbsp;하루&nbsp;이후여야&nbsp;합니다.<br />
+*016&nbsp;&nbsp;&nbsp;배송일자는&nbsp;현재일자에서&nbsp;1년&nbsp;이내로만&nbsp;가능합니다.<br />
+*017&nbsp;&nbsp;&nbsp;주문일자는&nbsp;이전달&nbsp;1일&nbsp;이후부터&nbsp;가능합니다.<br />
+*019&nbsp;&nbsp;&nbsp;해당&nbsp;고객처는&nbsp;활성화&nbsp;상태가&nbsp;아닙니다.<br />
+*021&nbsp;&nbsp;&nbsp;해당&nbsp;사원은&nbsp;재직&nbsp;상태가&nbsp;아닙니다.<br />
+*023&nbsp;&nbsp;&nbsp;해당&nbsp;자재에&nbsp;맞지&nbsp;않은&nbsp;창고입니다.<br />
+*024&nbsp;&nbsp;&nbsp;해당&nbsp;창고에서&nbsp;판매할&nbsp;수&nbsp;있는&nbsp;가용&nbsp;재고는&nbsp;&1&nbsp;입니다.<br />
+*025&nbsp;&nbsp;&nbsp;존재하지&nbsp;않는&nbsp;플랜트&nbsp;&&nbsp;창고입니다.<br />
+*029&nbsp;&nbsp;&nbsp;라인이&nbsp;비어있습니다.<br />
+*030&nbsp;&nbsp;&nbsp;라인&nbsp;필드&nbsp;중&nbsp;빈값이&nbsp;있습니다.<br />
+*032&nbsp;&nbsp;&nbsp;해당&nbsp;레코드에는&nbsp;자재가&nbsp;없습니다.<br />
+*033&nbsp;&nbsp;&nbsp;해당&nbsp;레코드에는&nbsp;정보가&nbsp;부족합니다.<br />
+*035&nbsp;&nbsp;&nbsp;존재하지&nbsp;않는&nbsp;고객처입니다.<br />
+*036&nbsp;&nbsp;&nbsp;존재하지&nbsp;않는&nbsp;자재입니다.<br />
+*037&nbsp;&nbsp;&nbsp;존재하지&nbsp;않는&nbsp;사원입니다.<br />
+*038&nbsp;&nbsp;&nbsp;존재하지&nbsp;않는&nbsp;SO&nbsp;문서입니다.<br />
+*039&nbsp;&nbsp;&nbsp;SO문서에&nbsp;아이템이&nbsp;존재하지&nbsp;않습니다.<br />
+*040&nbsp;&nbsp;&nbsp;&1&nbsp;function&nbsp;module&nbsp;error<br />
+*041&nbsp;&nbsp;&nbsp;고객처&nbsp;코드&nbsp;정보가&nbsp;비어있습니다.<br />
+*042&nbsp;&nbsp;&nbsp;담당자&nbsp;코드&nbsp;정보가&nbsp;비어있습니다.<br />
+*043&nbsp;&nbsp;&nbsp;해당&nbsp;레코드에는&nbsp;적절한&nbsp;플랜트&창고가&nbsp;존재하지&nbsp;않습니다.<br />
+*044&nbsp;&nbsp;&nbsp;해당&nbsp;레코드에는&nbsp;송장번호가&nbsp;존재하지&nbsp;않습니다.<br />
+*045&nbsp;&nbsp;&nbsp;해당&nbsp;레코드에는&nbsp;SO&nbsp;문서가&nbsp;존재하지&nbsp;않습니다.<br />
+*046&nbsp;&nbsp;&nbsp;&1&nbsp;년&nbsp;이후의&nbsp;날짜부터&nbsp;검색할&nbsp;수&nbsp;있습니다.<br />
+*047&nbsp;&nbsp;&nbsp;시작일을&nbsp;입력해주세요.<br />
+*048&nbsp;&nbsp;&nbsp;송장번호가&nbsp;비어있습니다.<br />
+*049&nbsp;&nbsp;&nbsp;0개의&nbsp;줄이&nbsp;선택되었습니다.<br />
+*050&nbsp;&nbsp;&nbsp;NO&nbsp;VALUES&nbsp;.<br />
+*053&nbsp;&nbsp;&nbsp;출고&nbsp;일자를&nbsp;입력해주세요.<br />
+*054&nbsp;&nbsp;&nbsp;조건의&nbsp;시작날짜가&nbsp;종료일자보다&nbsp;큽니다.<br />
+*055&nbsp;&nbsp;&nbsp;주문일자와&nbsp;출고일자를&nbsp;입력해주세요.<br />
+*056&nbsp;&nbsp;&nbsp;고객처를&nbsp;입력해주세요<br />
+*057&nbsp;&nbsp;&nbsp;담당자를&nbsp;입력해주세요&nbsp;.<br />
+*058&nbsp;&nbsp;&nbsp;주문일자는&nbsp;오늘&nbsp;이후로는&nbsp;설정할&nbsp;수&nbsp;없습니다.<br />
+*059&nbsp;&nbsp;&nbsp;문서&nbsp;수정은&nbsp;오픈상태일&nbsp;때만&nbsp;가능합니다.<br />
+*060&nbsp;&nbsp;&nbsp;문서&nbsp;삭제는&nbsp;오픈상태일&nbsp;때만&nbsp;가능합니다.<br />
+*061&nbsp;&nbsp;&nbsp;동일한&nbsp;정보의&nbsp;라인이&nbsp;이미&nbsp;존재합니다.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2025. Sap Release 750</td>
+   </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=KSC5601" />
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<title>ZRSKA0802</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRSKA0802</h2>
+<h3> Description: [SK] BDC</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;YRSKDEMO02<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+include <a href ="zrska0802top.html">ZRSKA0802TOP</a>.<br />
+   </div>
+   <div class="codeComment">
+*INCLUDE&nbsp;yrska0802top.<br />
+*INCLUDE&nbsp;yrskdemo02top.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Global&nbsp;Data<br />
+<br />
+   </div>
+   <div class="code">
+include <a href ="zrska0802o01.html">ZRSKA0802O01</a>.<br />
+   </div>
+   <div class="codeComment">
+*INCLUDE&nbsp;yrska0802o01.<br />
+*INCLUDE&nbsp;yrskdemo02o01.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;"&nbsp;PBO-Modules<br />
+   </div>
+   <div class="code">
+include <a href ="zrska0802i01.html">ZRSKA0802I01</a>.<br />
+   </div>
+   <div class="codeComment">
+*INCLUDE&nbsp;yrska0802i01.<br />
+*INCLUDE&nbsp;yrskdemo02i01.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;"&nbsp;PAI-Modules<br />
+   </div>
+   <div class="code">
+include <a href ="zrska0802f01.html">ZRSKA0802F01</a>.<br />
+   </div>
+   <div class="codeComment">
+*INCLUDE&nbsp;yrska0802f01.<br />
+*INCLUDE&nbsp;yrskdemo02f01.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;"&nbsp;FORM-Routines<br />
+<br />
+   </div>
+   <div class="code">
+PARAMETERS : PA_PERNR TYPE C LENGTH 8 .<br />
+PARAMETERS : PA_ENAME TYPE C LENGTH 40 .<br />
+PARAMETERS : PA_BONUS TYPE C LENGTH 15 .<br />
+PARAMETERS : PA_GRADE TYPE C LENGTH 1 .<br />
+<br />
+INITIALIZATION.<br />
+<br />
+AT SELECTION-SCREEN OUTPUT.<br />
+<br />
+AT SELECTION-SCREEN.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;gs_data-pernr&nbsp;=&nbsp;PA_PERNR.<br />
+*&nbsp;&nbsp;gs_data-ename&nbsp;=&nbsp;PA_ENAME.<br />
+*&nbsp;&nbsp;gs_data-bonus&nbsp;=&nbsp;PA_BONUS&nbsp;.<br />
+*&nbsp;&nbsp;gs_data-grade&nbsp;=&nbsp;PA_GRADE.<br />
+<br />
+   </div>
+   <div class="code">
+START-OF-SELECTION.<br />
+&nbsp;&nbsp;gs_data-pernr&nbsp;=&nbsp;PA_PERNR.<br />
+&nbsp;&nbsp;gs_data-ename&nbsp;=&nbsp;PA_ENAME.<br />
+&nbsp;&nbsp;gs_data-bonus&nbsp;=&nbsp;PA_BONUS&nbsp;.<br />
+&nbsp;&nbsp;gs_data-grade&nbsp;=&nbsp;PA_GRADE.<br />
+<br />
+&nbsp;&nbsp;CLEAR:&nbsp;gt_bdc,&nbsp;gs_bdc.<br />
+&nbsp;&nbsp;gs_bdc-program&nbsp;=&nbsp;'SAPMYA0801'.&nbsp;"Program&nbsp;Name<br />
+&nbsp;&nbsp;gs_bdc-dynpro&nbsp;=&nbsp;'0100'.&nbsp;"&nbsp;Screen&nbsp;No<br />
+&nbsp;&nbsp;gs_bdc-dynbegin&nbsp;=&nbsp;'X'.&nbsp;&nbsp;"&nbsp;Start&nbsp;Screen<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'BDC_OKCODE'.&nbsp;"SY-UCOMM<br />
+&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;'=ENTER'.&nbsp;"SY-UCOMM&nbsp;Code&nbsp;Value<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-PERNR'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;gs_data-pernr.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-ENAME'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;gs_data-ename.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+*&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-GESCH'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+*&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;GS_dATA-GESCH.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+*&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-BONUS'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;gs_data-bonus.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+*&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-WAERS'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+*&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;GS_dATA-WAERS.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+*&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-GRADE'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;gs_data-grade.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+*&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-BEGDA'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+*&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;GS_dATA-BEGDA.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+*&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+*&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+*&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'BDC_OKCODE'.&nbsp;"SY-UCOMM<br />
+*&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;'=ENTER'.&nbsp;"SY-UCOMM&nbsp;Code&nbsp;Value<br />
+*&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;CLEAR&nbsp;:&nbsp;gs_bdc&nbsp;.<br />
+&nbsp;&nbsp;gs_bdc-program&nbsp;=&nbsp;'SAPMYA0801'.&nbsp;"Program&nbsp;Name<br />
+&nbsp;&nbsp;gs_bdc-dynpro&nbsp;=&nbsp;'0100'.&nbsp;"&nbsp;Screen&nbsp;No<br />
+&nbsp;&nbsp;gs_bdc-dynbegin&nbsp;=&nbsp;'X'.&nbsp;&nbsp;"&nbsp;Start&nbsp;Screen<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+*&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-PERNR'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+*&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;gs_data-pernr.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+*&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+*<br />
+*&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+*&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-ENAME'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+*&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;gs_data-ename.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+*&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+*<br />
+**&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+**&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-GESCH'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+**&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;GS_dATA-GESCH.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+**&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+*<br />
+*&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+*&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-BONUS'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+*&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;gs_data-bonus.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+*&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+*<br />
+**&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+**&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-WAERS'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+**&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;GS_dATA-WAERS.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+**&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+*<br />
+*&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+*&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'YTEMPA08-GRADE'.&nbsp;"Screen&nbsp;Element&nbsp;Name<br />
+*&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;gs_data-grade.&nbsp;"Screen&nbsp;Input&nbsp;Value<br />
+*&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;CLEAR&nbsp;gs_bdc.<br />
+&nbsp;&nbsp;gs_bdc-fnam&nbsp;=&nbsp;'BDC_OKCODE'.&nbsp;"SY-UCOMM<br />
+&nbsp;&nbsp;gs_bdc-fval&nbsp;=&nbsp;'=SAVE'.&nbsp;"SY-UCOMM&nbsp;Code&nbsp;Value<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_bdc&nbsp;TO&nbsp;gt_bdc.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;CALL&nbsp;TRANSACTION&nbsp;'XXX'&nbsp;"T-Code<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;USING&nbsp;gt_bdc&nbsp;MODE&nbsp;'N'.<br />
+*&nbsp;&nbsp;WRITE&nbsp;sy-subrc.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;CALL&nbsp;TRANSACTION&nbsp;'YA0801'<br />
+&nbsp;&nbsp;USING&nbsp;gt_bdc&nbsp;MODE&nbsp;'N'.&nbsp;"A,&nbsp;E,&nbsp;N<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;WRITE&nbsp;sy-subrc.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2025. Sap Release 750</td>
+   </tr>
+</table>
+</body>
+</html>
